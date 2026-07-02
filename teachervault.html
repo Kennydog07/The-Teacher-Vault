@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Vault — Supply Marketplace · Free for Schools</title>
+<meta name="description" content="Schools post supply bookings free. Supply teachers find direct work for £4.99/month. No agency. No commission. Just the job.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --slate:       #1e293b;
+  --slate-mid:   #475569;
+  --slate-light: #94a3b8;
+  --paper:       #f8fafc;
+  --white:       #ffffff;
+  --border:      #e2e8f0;
+  --emerald:     #059669;
+  --emerald-dk:  #047857;
+  --emerald-bg:  #ecfdf5;
+  --emerald-mid: #6ee7b7;
+  --amber:       #d97706;
+  --amber-dk:    #b45309;
+  --amber-bg:    #fffbeb;
+  --amber-mid:   #fcd34d;
+  --red:         #dc2626;
+  --red-bg:      #fef2f2;
+  --radius:      10px;
+  --shadow:      0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--slate);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* ── NAV ────────────────────────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #1a2e1a;
+  padding: 0 2rem;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid rgba(255,255,255,0.06);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  height: 100%;
+  padding: 8px 0;
+}
+.nav-brand img {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+  transition: opacity 0.15s;
+}
+.nav-brand img:hover { opacity: 0.9; }
+.nav-brand-text {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+.nav-brand-text span { color: var(--emerald-mid); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-link {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-link:hover { color: white; background: rgba(255,255,255,0.08); }
+.nav-cta {
+  background: var(--emerald);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: var(--emerald-dk); }
+
+/* ── SPLIT HERO ─────────────────────────────────────────── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 72px);
+  max-height: 700px;
+}
+.hero-school, .hero-teacher {
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-school {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #047857 100%);
+  color: white;
+}
+.hero-teacher {
+  background: linear-gradient(135deg, #78350f 0%, #92400e 60%, #b45309 100%);
+  color: white;
+}
+.hero-school::before, .hero-teacher::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+.hero-school::before {
+  background: white;
+  top: -80px; right: -80px;
+}
+.hero-teacher::before {
+  background: white;
+  bottom: -80px; left: -80px;
+}
+.hero-audience {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+}
+.hero-school .hero-audience {
+  background: rgba(255,255,255,0.15);
+  color: var(--emerald-mid);
+}
+.hero-teacher .hero-audience {
+  background: rgba(255,255,255,0.15);
+  color: var(--amber-mid);
+}
+.hero-h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.hero-h1 em {
+  font-style: italic;
+  font-weight: 300;
+}
+.hero-body {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 2rem;
+  max-width: 360px;
+}
+.hero-cta {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+  width: fit-content;
+}
+.hero-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.hero-school .hero-cta {
+  background: white;
+  color: var(--emerald-dk);
+}
+.hero-teacher .hero-cta {
+  background: white;
+  color: var(--amber-dk);
+}
+.hero-note {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+.hero-divider {
+  display: none;
+}
+
+/* ── TRUST BAR ──────────────────────────────────────────── */
+.trust-bar {
+  background: var(--slate);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.trust-item span:first-child { color: var(--emerald-mid); font-size: 1rem; }
+
+/* ── SECTION SHARED ─────────────────────────────────────── */
+.section {
+  padding: 5rem 2rem;
+}
+.section-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.section-sub {
+  color: var(--slate-mid);
+  font-size: 1rem;
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+/* ── HOW IT WORKS ───────────────────────────────────────── */
+.how-section { background: white; }
+.how-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.how-col-label {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.how-col-label.school { color: var(--emerald-dk); }
+.how-col-label.teacher { color: var(--amber-dk); }
+.how-steps { display: flex; flex-direction: column; gap: 1.25rem; }
+.how-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.how-step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.school .how-step-num { background: var(--emerald-bg); color: var(--emerald-dk); }
+.teacher .how-step-num { background: var(--amber-bg); color: var(--amber-dk); }
+.how-step-text strong { display: block; font-size: 0.92rem; margin-bottom: 0.2rem; }
+.how-step-text p { font-size: 0.85rem; color: var(--slate-mid); line-height: 1.5; }
+
+/* ── FORMS SECTION ──────────────────────────────────────── */
+.forms-section { background: var(--paper); }
+.forms-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+}
+.form-tab {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--slate-light);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.form-tab.active-school { color: var(--emerald-dk); border-bottom-color: var(--emerald); }
+.form-tab.active-teacher { color: var(--amber-dk); border-bottom-color: var(--amber); }
+.form-tab:hover { color: var(--slate); }
+
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+
+/* ── FORM CARD ──────────────────────────────────────────── */
+.form-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  max-width: 720px;
+}
+.form-card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.form-card-sub {
+  color: var(--slate-mid);
+  font-size: 0.88rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+.form-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.25rem;
+}
+.badge-school { background: var(--emerald-bg); color: var(--emerald-dk); }
+.badge-teacher { background: var(--amber-bg); color: var(--amber-dk); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.form-grid.cols-1 { grid-template-columns: 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group.span-2 { grid-column: span 2; }
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+.form-label .req { color: var(--red); margin-left: 2px; }
+.form-input, .form-select, .form-textarea {
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: var(--slate);
+  background: white;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  width: 100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
+}
+.teacher-form .form-input:focus,
+.teacher-form .form-select:focus,
+.teacher-form .form-textarea:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.1);
+}
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-hint { font-size: 0.75rem; color: var(--slate-light); }
+
+/* checkboxes */
+.checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.checkbox-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+.checkbox-item input[type="checkbox"] { accent-color: var(--emerald); width: 15px; height: 15px; }
+.teacher-form .checkbox-item input[type="checkbox"] { accent-color: var(--amber); }
+.checkbox-item:hover { border-color: var(--emerald); background: var(--emerald-bg); }
+.teacher-form .checkbox-item:hover { border-color: var(--amber); background: var(--amber-bg); }
+.checkbox-item.checked-school { border-color: var(--emerald); background: var(--emerald-bg); }
+.checkbox-item.checked-teacher { border-color: var(--amber); background: var(--amber-bg); }
+
+/* date grid */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+.day-btn {
+  padding: 0.5rem 0.4rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-mid);
+  transition: all 0.15s;
+}
+.day-btn:hover { border-color: var(--emerald); color: var(--emerald-dk); }
+.day-btn.selected { background: var(--emerald); border-color: var(--emerald); color: white; }
+
+/* form divider */
+.form-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.75rem 0;
+}
+.form-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-light);
+  margin-bottom: 1rem;
+}
+
+/* submit */
+.form-submit {
+  width: 100%;
+  padding: 0.95rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  margin-top: 1.75rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.form-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.submit-school { background: var(--emerald); }
+.submit-teacher { background: var(--amber); }
+.form-legal {
+  font-size: 0.75rem;
+  color: var(--slate-light);
+  text-align: center;
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+
+/* success state */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+.form-success-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.form-success-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.form-success-body { color: var(--slate-mid); font-size: 0.92rem; line-height: 1.7; }
+
+/* ── TEACHER PROFILE PREVIEW ────────────────────────────── */
+.profile-preview {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  max-width: 720px;
+}
+.preview-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-light);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.preview-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.profile-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.profile-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber-bg), var(--amber-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--amber-dk);
+  flex-shrink: 0;
+}
+.profile-info { flex: 1; }
+.profile-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.profile-role { font-size: 0.85rem; color: var(--slate-mid); margin-bottom: 0.6rem; }
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.profile-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: var(--amber-bg);
+  color: var(--amber-dk);
+}
+.profile-tag.dbs {
+  background: var(--emerald-bg);
+  color: var(--emerald-dk);
+}
+.profile-rate {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+.profile-rate span { font-size: 0.8rem; font-weight: 400; color: var(--slate-mid); }
+.profile-stars { color: #f59e0b; font-size: 0.85rem; letter-spacing: 0.05em; }
+
+/* ── PRICING ────────────────────────────────────────────── */
+.pricing-section { background: white; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 720px;
+}
+.pricing-card {
+  border-radius: 14px;
+  padding: 2rem;
+  border: 2px solid var(--border);
+  position: relative;
+}
+.pricing-card.featured {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 4px rgba(217,119,6,0.08);
+}
+.pricing-card.school-card { border-color: var(--emerald); }
+.pricing-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.pricing-card.school-card .pricing-label { color: var(--emerald-dk); }
+.pricing-card.featured .pricing-label { color: var(--amber-dk); }
+.pricing-price {
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.pricing-price span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--slate-mid);
+}
+.pricing-desc { font-size: 0.85rem; color: var(--slate-mid); margin-bottom: 1.5rem; line-height: 1.5; }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; }
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.pricing-features li::before { content: '✓'; font-weight: 700; flex-shrink: 0; }
+.school-card .pricing-features li::before { color: var(--emerald); }
+.featured .pricing-features li::before { color: var(--amber); }
+.pricing-btn {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+.pricing-btn:hover { transform: translateY(-1px); }
+.school-card .pricing-btn { background: var(--emerald); color: white; }
+.featured .pricing-btn { background: var(--amber); color: white; }
+
+/* ── VERIFICATION NOTICE ────────────────────────────────── */
+.verify-section { background: var(--slate); color: white; padding: 3rem 2rem; }
+.verify-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+}
+.verify-item { text-align: center; }
+.verify-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.verify-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.verify-body { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: #1a2e1a;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem;
+  text-align: center;
+}
+.footer-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0.4rem;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.footer-link {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+}
+.footer-link:hover { color: rgba(255,255,255,0.7); }
+.footer-part-of {
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.footer-part-of span { color: var(--emerald-mid); }
+
+/* ── TOAST ──────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--slate);
+  color: white;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  z-index: 999;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast-icon { font-size: 1.1rem; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; max-height: none; }
+  .hero-school, .hero-teacher { padding: 3rem 1.5rem; }
+  .hero-h1 { font-size: 1.8rem; }
+  .how-cols { grid-template-columns: 1fr; gap: 2rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.span-2 { grid-column: span 1; }
+  .checkbox-grid { grid-template-columns: 1fr 1fr; }
+  .date-grid { grid-template-columns: repeat(3, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .verify-inner { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nav-brand img { height: 42px; }
+  .form-card { padding: 1.5rem; }
+  .trust-bar { gap: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">
+    <img src="Gemini_Generated_Image_zfz3d1zfz3d1zfz3.png" alt="The Teacher Vault">
+  </a>
+  <div class="nav-links">
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#post" class="nav-link">Post a booking</a>
+    <a href="#join" class="nav-link">Join as supply teacher</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <button class="nav-cta" onclick="switchTab('school')">Post a booking →</button>
+  </div>
+</nav>
+
+<!-- SPLIT HERO -->
+<section class="hero">
+  <div class="hero-school">
+    <div class="hero-audience">For Schools</div>
+    <h1 class="hero-h1">Fill supply cover <em>without</em> the agency call.</h1>
+    <p class="hero-body">Post a booking in 2 minutes. Verified supply teachers apply directly. No agency fees, no commission, no middleman. Free for schools. Always.</p>
+    <a href="#post" class="hero-cta" onclick="switchTab('school')">Post a booking →</a>
+    <p class="hero-note">Free forever · No account needed to post</p>
+  </div>
+  <div class="hero-teacher">
+    <div class="hero-audience">For Supply Teachers</div>
+    <h1 class="hero-h1">Find day-to-day work <em>direct</em> from schools.</h1>
+    <p class="hero-body">No agency taking 25% of your day rate. Schools near you post bookings directly — you apply, they pick you. £4.99/month. That's it.</p>
+    <a href="#join" class="hero-cta" onclick="switchTab('teacher')">Create your profile →</a>
+    <p class="hero-note">14 days free · Cancel any time</p>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>✓</span><span>Free for schools — no catch</span></div>
+  <div class="trust-item"><span>✓</span><span>Enhanced DBS verified teachers</span></div>
+  <div class="trust-item"><span>✓</span><span>QTS confirmed</span></div>
+  <div class="trust-item"><span>✓</span><span>Part of the Teacher Vault family</span></div>
+  <div class="trust-item"><span>✓</span><span>£4.99/month for supply teachers</span></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--slate-light)">How it works</div>
+    <h2 class="section-title">Simple for both sides</h2>
+    <p class="section-sub">Schools get free, direct access to verified supply teachers. Supply teachers get jobs without paying an agency a penny.</p>
+
+    <div class="how-cols">
+      <div>
+        <div class="how-col-label school">🏫 For schools</div>
+        <div class="how-steps school">
+          <div class="how-step">
+            <div class="how-step-num">1</div>
+            <div class="how-step-text">
+              <strong>Post a booking</strong>
+              <p>Date, subject, year group, key stage, any notes. Takes 2 minutes. No account needed.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">2</div>
+            <div class="how-step-text">
+              <strong>Get applications</strong>
+              <p>Verified supply teachers near you apply. You see their profile, ratings, DBS status, and subjects covered.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">3</div>
+            <div class="how-step-text">
+              <strong>Confirm directly</strong>
+              <p>Pick the teacher you want. Confirm with one click. No agency call, no negotiation, no commission.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">4</div>
+            <div class="how-step-text">
+              <strong>Leave a rating</strong>
+              <p>After the booking, rate the teacher. Your honest feedback helps other schools make good choices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="how-col-label teacher">👩‍🏫 For supply teachers</div>
+        <div class="how-steps teacher">
+          <div class="how-step">
+            <div class="how-step-num">1</div>
+            <div class="how-step-text">
+              <strong>Build your profile</strong>
+              <p>Upload your DBS, confirm your QTS, list your subjects and key stages. Takes 10 minutes.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">2</div>
+            <div class="how-step-text">
+              <strong>Get alerted when schools post</strong>
+              <p>New bookings near you land in your dashboard with a ping. See the details before anyone else.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">3</div>
+            <div class="how-step-text">
+              <strong>Apply in one tap</strong>
+              <p>Express your interest. School sees your profile and confirms if you're the right fit.</p>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">4</div>
+            <div class="how-step-text">
+              <strong>Build your reputation</strong>
+              <p>Schools rate you after every booking. More good reviews means more bookings, faster.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section class="section forms-section" id="post">
+  <div class="section-inner" id="join">
+    <div class="section-eyebrow" style="color:var(--slate-light)">Get started</div>
+    <h2 class="section-title">Post a booking or join as a teacher</h2>
+    <p class="section-sub">Schools post free. Supply teachers get 14 days free, then £4.99/month.</p>
+
+    <div class="forms-tabs">
+      <button class="form-tab active-school" id="tab-school" onclick="switchTab('school')">🏫 Post a school booking</button>
+      <button class="form-tab" id="tab-teacher" onclick="switchTab('teacher')">👩‍🏫 Join as a supply teacher</button>
+    </div>
+
+    <!-- SCHOOL FORM -->
+    <div class="form-panel active" id="panel-school">
+      <div class="form-card" id="school-form-wrap">
+        <div class="form-badge badge-school">Free for schools</div>
+        <h3 class="form-card-title">Post a supply booking</h3>
+        <p class="form-card-sub">No account needed. Verified supply teachers will be able to apply directly. You'll get an email when someone applies.</p>
+
+        <form onsubmit="submitSchoolForm(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">School name <span class="req">*</span></label>
+              <input class="form-input" type="text" placeholder="e.g. Shoreham Academy" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Town / postcode <span class="req">*</span></label>
+              <input class="form-input" type="text" placeholder="e.g. Shoreham-by-Sea, BN43" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact name <span class="req">*</span></label>
+              <input class="form-input" type="text" placeholder="Name of person to contact" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact email <span class="req">*</span></label>
+              <input class="form-input" type="email" placeholder="admin@school.sch.uk" required>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          <div class="form-section-label">Booking details</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Date needed <span class="req">*</span></label>
+              <input class="form-input" type="date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Duration</label>
+              <select class="form-select">
+                <option>Full day</option>
+                <option>Morning only (AM)</option>
+                <option>Afternoon only (PM)</option>
+                <option>Multiple days</option>
+                <option>Long-term (weeks)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject / class <span class="req">*</span></label>
+              <input class="form-input" type="text" placeholder="e.g. Year 6, Maths, KS3 English" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Key stage</label>
+              <select class="form-select">
+                <option value="">Select key stage</option>
+                <option>Early Years (EYFS)</option>
+                <option>Key Stage 1 (Y1–Y2)</option>
+                <option>Key Stage 2 (Y3–Y6)</option>
+                <option>Key Stage 3 (Y7–Y9)</option>
+                <option>Key Stage 4 (Y10–Y11)</option>
+                <option>Sixth Form (Y12–Y13)</option>
+              </select>
+            </div>
+            <div class="form-group span-2">
+              <label class="form-label">Notes for the teacher</label>
+              <textarea class="form-textarea" placeholder="Anything useful — lesson plans ready? SEN in the class? Parking info? The more detail the better."></textarea>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          <div class="form-section-label">Requirements</div>
+
+          <div class="form-group">
+            <label class="form-label" style="margin-bottom:0.6rem">What do you need? (tick all that apply)</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox"> Enhanced DBS</label>
+              <label class="checkbox-item"><input type="checkbox"> QTS required</label>
+              <label class="checkbox-item"><input type="checkbox"> SEN experience</label>
+              <label class="checkbox-item"><input type="checkbox"> Lesson plans provided</label>
+              <label class="checkbox-item"><input type="checkbox"> Cover supervisor OK</label>
+              <label class="checkbox-item"><input type="checkbox"> Own transport</label>
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit submit-school">Post this booking — free →</button>
+          <p class="form-legal">By posting a booking you agree to our terms. Your contact details are only shared with teachers you confirm. We never sell your data.</p>
+        </form>
+      </div>
+
+      <div class="form-success" id="school-success">
+        <div class="form-success-icon">✅</div>
+        <div class="form-success-title">Booking posted</div>
+        <p class="form-success-body">Verified supply teachers near you have been notified.<br>You'll get an email at the address you provided as soon as someone applies.<br><br>No agency fee. No commission. Ever.</p>
+      </div>
+    </div>
+
+    <!-- TEACHER FORM -->
+    <div class="form-panel" id="panel-teacher">
+      <div class="form-card teacher-form" id="teacher-form-wrap">
+        <div class="form-badge badge-teacher">14 days free · then £4.99/month</div>
+        <h3 class="form-card-title">Create your supply teacher profile</h3>
+        <p class="form-card-sub">Your profile is what schools see when you apply for a booking. Make it clear and complete — schools pick teachers they trust.</p>
+
+        <form onsubmit="submitTeacherForm(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">First name <span class="req">*</span></label>
+              <input class="form-input" type="text" id="t-firstname" placeholder="First name" required oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last name <span class="req">*</span></label>
+              <input class="form-input" type="text" id="t-lastname" placeholder="Last name" required oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span class="req">*</span></label>
+              <input class="form-input" type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone number</label>
+              <input class="form-input" type="tel" placeholder="07700 000000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Town / postcode <span class="req">*</span></label>
+              <input class="form-input" type="text" placeholder="e.g. Brighton, BN1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">How far will you travel?</label>
+              <select class="form-select" id="t-radius" oninput="updatePreview()">
+                <option>Up to 5 miles</option>
+                <option selected>Up to 10 miles</option>
+                <option>Up to 15 miles</option>
+                <option>Up to 20 miles</option>
+                <option>Up to 30 miles</option>
+                <option>No limit</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          <div class="form-section-label">Your teaching background</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Qualified Teacher Status (QTS)</label>
+              <select class="form-select">
+                <option>Yes — UK QTS</option>
+                <option>Yes — overseas equivalent</option>
+                <option>Working towards QTS</option>
+                <option>Cover supervisor (no QTS)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">DBS certificate status <span class="req">*</span></label>
+              <select class="form-select" required>
+                <option value="">Select</option>
+                <option>Enhanced DBS — current (within 3 years)</option>
+                <option>Enhanced DBS — older than 3 years</option>
+                <option>Basic DBS only</option>
+                <option>No DBS — will apply</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your day rate (£) <span class="req">*</span></label>
+              <input class="form-input" type="number" id="t-rate" placeholder="e.g. 130" min="80" max="400" required oninput="updatePreview()">
+              <span class="form-hint">Typical range: £110–£180/day for qualified teachers</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Years of teaching experience</label>
+              <select class="form-select">
+                <option>Less than 1 year</option>
+                <option>1–3 years</option>
+                <option>3–5 years</option>
+                <option>5–10 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          <div class="form-section-label">Subjects & key stages</div>
+
+          <div class="form-group">
+            <label class="form-label" style="margin-bottom:0.6rem">Key stages you can cover <span class="req">*</span></label>
+            <div class="checkbox-grid" style="grid-template-columns:repeat(3,1fr)">
+              <label class="checkbox-item"><input type="checkbox"> EYFS</label>
+              <label class="checkbox-item"><input type="checkbox"> KS1 (Y1–Y2)</label>
+              <label class="checkbox-item"><input type="checkbox"> KS2 (Y3–Y6)</label>
+              <label class="checkbox-item"><input type="checkbox"> KS3 (Y7–Y9)</label>
+              <label class="checkbox-item"><input type="checkbox"> KS4 (Y10–Y11)</label>
+              <label class="checkbox-item"><input type="checkbox"> Sixth Form</label>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Primary subjects / specialisms</label>
+            <textarea class="form-textarea" id="t-subjects" style="min-height:70px" placeholder="e.g. Primary generalist, Secondary Maths, Science, SEN, SEND, Cover supervisor..." oninput="updatePreview()"></textarea>
+          </div>
+
+          <hr class="form-divider">
+          <div class="form-section-label">Availability</div>
+
+          <div class="form-group">
+            <label class="form-label" style="margin-bottom:0.6rem">Days you're generally available</label>
+            <div class="date-grid">
+              <button type="button" class="day-btn" onclick="toggleDay(this)">Mon</button>
+              <button type="button" class="day-btn" onclick="toggleDay(this)">Tue</button>
+              <button type="button" class="day-btn" onclick="toggleDay(this)">Wed</button>
+              <button type="button" class="day-btn" onclick="toggleDay(this)">Thu</button>
+              <button type="button" class="day-btn" onclick="toggleDay(this)">Fri</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:1rem">
+            <label class="form-label">Anything else schools should know?</label>
+            <textarea class="form-textarea" style="min-height:70px" placeholder="e.g. Own transport, experience with challenging behaviour, first aid trained, languages spoken..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit submit-teacher">Create my profile — 14 days free →</button>
+          <p class="form-legal">After 14 days, £4.99/month. Cancel any time before then and you won't be charged. Your DBS certificate will be requested by email after signup for verification.</p>
+        </form>
+      </div>
+
+      <div class="form-success" id="teacher-success">
+        <div class="form-success-icon">🎉</div>
+        <div class="form-success-title">Profile created</div>
+        <p class="form-success-body">You'll get an email shortly with your login details.<br>We'll also send a link to upload your DBS certificate for verification.<br><br>Once verified, schools near you can see your profile and you can apply for bookings. Your 14-day free trial starts now.</p>
+      </div>
+
+      <!-- PROFILE PREVIEW -->
+      <div class="profile-preview" id="profile-preview">
+        <div class="preview-label">Live profile preview</div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="preview-avatar">?</div>
+          <div class="profile-info">
+            <div class="profile-name" id="preview-name">Your name</div>
+            <div class="profile-role" id="preview-role">Supply teacher · Up to 10 miles</div>
+            <div class="profile-tags" id="preview-tags">
+              <span class="profile-tag dbs">DBS pending</span>
+              <span class="profile-tag">QTS</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem">
+              <div class="profile-rate" id="preview-rate">£— <span>per day</span></div>
+              <div class="profile-stars">★★★★★ <span style="color:var(--slate-light);font-size:0.78rem">New</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFICATION -->
+<section class="verify-section">
+  <div class="verify-inner">
+    <div class="verify-item">
+      <div class="verify-icon">🛡️</div>
+      <div class="verify-title">Enhanced DBS checked</div>
+      <div class="verify-body">Every teacher uploads their DBS certificate. We check it's current and enhanced before their profile goes live.</div>
+    </div>
+    <div class="verify-item">
+      <div class="verify-icon">🎓</div>
+      <div class="verify-title">QTS confirmed</div>
+      <div class="verify-body">We verify qualified teacher status against the Teaching Regulation Agency register before approving profiles.</div>
+    </div>
+    <div class="verify-item">
+      <div class="verify-icon">⭐</div>
+      <div class="verify-title">School ratings</div>
+      <div class="verify-body">After every booking, schools rate the teacher. Ratings are verified — only schools who confirmed a booking can leave one.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--slate-light)">Pricing</div>
+    <h2 class="section-title">Simple. Honest. No surprises.</h2>
+    <p class="section-sub">Schools always free. Supply teachers pay one flat fee — no commission, no percentage, no hidden costs.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card school-card">
+        <div class="pricing-label">For schools</div>
+        <div class="pricing-price">£0 <span>/ month</span></div>
+        <p class="pricing-desc">Free forever. No trial period. No credit card. No catch.</p>
+        <ul class="pricing-features">
+          <li>Post unlimited bookings</li>
+          <li>See teacher profiles and ratings</li>
+          <li>Confirm bookings directly</li>
+          <li>Email notifications when teachers apply</li>
+          <li>Full booking history</li>
+          <li>Zero agency commission</li>
+        </ul>
+        <button class="pricing-btn" onclick="switchTab('school');document.getElementById('post').scrollIntoView({behavior:'smooth'})">Post a booking →</button>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-label">For supply teachers</div>
+        <div class="pricing-price">£4.99 <span>/ month</span></div>
+        <p class="pricing-desc">14 days free to try it. Then £4.99/month. Cancel any time.</p>
+        <ul class="pricing-features">
+          <li>Full verified profile</li>
+          <li>Instant alerts when schools near you post</li>
+          <li>Apply for unlimited bookings</li>
+          <li>Build your school rating score</li>
+          <li>Availability calendar</li>
+          <li>Keep 100% of your day rate</li>
+        </ul>
+        <button class="pricing-btn" onclick="switchTab('teacher');document.getElementById('join').scrollIntoView({behavior:'smooth'})">Start free trial →</button>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;padding:1.25rem 1.5rem;background:var(--emerald-bg);border-radius:10px;border:1px solid var(--emerald-mid);max-width:720px">
+      <strong style="color:var(--emerald-dk);font-size:0.9rem">The maths for supply teachers:</strong>
+      <p style="color:var(--slate-mid);font-size:0.85rem;margin-top:0.3rem;line-height:1.6">A typical agency takes £30–40 on every single day you work. Teacher Vault costs £4.99 a month — less than the agency takes in 2 hours. One direct booking and it's paid for itself many times over.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Teacher Vault Supply Marketplace</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Privacy Policy</a>
+    <a href="#" class="footer-link">Terms of Service</a>
+    <a href="#" class="footer-link">For Schools</a>
+    <a href="#" class="footer-link">For Supply Teachers</a>
+    <a href="#" class="footer-link">Contact</a>
+    <a href="#" class="footer-link">Safeguarding Policy</a>
+  </div>
+  <div class="footer-part-of">Part of the <span>Teacher Vault</span> · APTO family</div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Done</span>
+</div>
+
+<script>
+/* ── TAB SWITCHING ──────────────────────────────────────── */
+function switchTab(which) {
+  const panels = ['school','teacher'];
+  panels.forEach(p => {
+    document.getElementById('panel-'+p).classList.remove('active');
+    const tab = document.getElementById('tab-'+p);
+    tab.classList.remove('active-school','active-teacher');
+  });
+  document.getElementById('panel-'+which).classList.add('active');
+  document.getElementById('tab-'+which).classList.add('active-'+which);
+}
+
+/* ── DAY TOGGLE ─────────────────────────────────────────── */
+function toggleDay(btn) {
+  btn.classList.toggle('selected');
+}
+
+/* ── LIVE PROFILE PREVIEW ───────────────────────────────── */
+function updatePreview() {
+  const first = document.getElementById('t-firstname')?.value || '';
+  const last  = document.getElementById('t-lastname')?.value || '';
+  const rate  = document.getElementById('t-rate')?.value || '';
+  const radius = document.getElementById('t-radius')?.value || 'Up to 10 miles';
+  const subjects = document.getElementById('t-subjects')?.value || '';
+
+  const name = (first || last) ? `${first} ${last}`.trim() : 'Your name';
+  const initials = (first[0] || '') + (last[0] || '') || '?';
+
+  document.getElementById('preview-avatar').textContent = initials.toUpperCase();
+  document.getElementById('preview-name').textContent = name;
+  document.getElementById('preview-role').textContent =
+    (subjects ? subjects.split(',')[0].trim() + ' · ' : 'Supply teacher · ') + radius;
+  document.getElementById('preview-rate').innerHTML =
+    rate ? `£${rate} <span>per day</span>` : '£— <span>per day</span>';
+}
+
+/* ── SCHOOL FORM SUBMIT ─────────────────────────────────── */
+function submitSchoolForm(e) {
+  e.preventDefault();
+  // In production: POST to Netlify function → Supabase insert → email confirmation
+  document.getElementById('school-form-wrap').style.display = 'none';
+  document.getElementById('school-success').style.display = 'block';
+  showToast('Booking posted — teachers have been notified');
+}
+
+/* ── TEACHER FORM SUBMIT ────────────────────────────────── */
+function submitTeacherForm(e) {
+  e.preventDefault();
+  // In production: POST to Netlify function → Supabase insert → Stripe checkout → email verification request
+  document.getElementById('teacher-form-wrap').style.display = 'none';
+  document.getElementById('profile-preview').style.display = 'none';
+  document.getElementById('teacher-success').style.display = 'block';
+  showToast('Profile created — check your email');
+}
+
+/* ── TOAST ──────────────────────────────────────────────── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ── CHECKBOX HIGHLIGHT ─────────────────────────────────── */
+document.querySelectorAll('.checkbox-item input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', function() {
+    const item = this.closest('.checkbox-item');
+    const isTeacher = item.closest('.teacher-form');
+    if (this.checked) {
+      item.classList.add(isTeacher ? 'checked-teacher' : 'checked-school');
+    } else {
+      item.classList.remove('checked-teacher','checked-school');
+    }
+  });
+});
+</script>
+</body>
+</html>
