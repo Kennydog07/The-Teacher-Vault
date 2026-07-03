@@ -1,0 +1,21 @@
+{
+  "name": "the-teacher-vault",
+  "version": "1.0.0",
+  "description": "Supply teacher marketplace — schools post free, teachers pay £4.99/month",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "resend": "^2.1.0",
+    "stripe": "^14.10.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
